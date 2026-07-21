@@ -1264,11 +1264,10 @@ public class ColumnChartView: ChartView {
             values = self.values
         }
         
-        guard !values.isEmpty else { return }
+        guard !values.isEmpty, self.frame.width > 0, self.frame.height > 0 else { return }
         
         let spacing: CGFloat = 2
         let count: CGFloat = CGFloat(values.count)
-        guard count > 0, self.frame.width > 0, self.frame.height > 0 else { return }
         
         let partitionSize: CGSize = CGSize(width: (self.frame.width - (count*spacing)) / count, height: self.frame.height)
         let radius: CGFloat = min(3, partitionSize.width/2)
